@@ -13,7 +13,8 @@ The format is based on Keep a Changelog and this project adheres to Semantic Ver
 
 #### Changed
 
-- Bump package version to v2 (no code changes)
+- BREAKING: Updated React dependency to v19 (aligns with React 19 ecosystem)
+- Bump package version to v2
 
 ### [1.0.0] - 2025-02-20
 
