@@ -6,8 +6,15 @@ The format is based on Keep a Changelog and this project adheres to Semantic Ver
 
 ### [Unreleased]
 
-- Documentation: Add README with install and usage examples
-- Chore: Prepare for npm publish (metadata tweaks)
+### [2.1.0] - 2025-11-06
+
+#### Added
+
+- README with install and usage examples
+
+#### Chore
+
+- Prepare for npm publish (metadata tweaks)
 
 ### [2.0.0] - 2025-11-06
 
@@ -29,6 +36,7 @@ The format is based on Keep a Changelog and this project adheres to Semantic Ver
 
 - Initial public release
 
-[Unreleased]: https://github.com/paul-joy/react-guitar-chords/compare/v2.0.0...HEAD
+[Unreleased]: https://github.com/paul-joy/react-guitar-chords/compare/v2.1.0...HEAD
+[2.1.0]: https://github.com/paul-joy/react-guitar-chords/releases/tag/v2.1.0
 [2.0.0]: https://github.com/paul-joy/react-guitar-chords/releases/tag/v2.0.0
 [1.0.0]: https://github.com/paul-joy/react-guitar-chords/releases/tag/v1.0.0
