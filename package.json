@@ -1,6 +1,6 @@
 {
   "name": "@paul-joy/react-guitar-chords",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "A React component for rendering SVG guitar chords (based on @tombatossals/react-chords).",
   "scripts": {
     "build": "tsup",
