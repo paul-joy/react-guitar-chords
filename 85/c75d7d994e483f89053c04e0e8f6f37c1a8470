@@ -1,0 +1,47 @@
+CHANGELOG.md
+  s_c335ac6f9def90::t_06c1c4f2a958d2 9-16,47-48
+README.md
+  s_c335ac6f9def90::t_c79ef9323c3bde 3,74-122,126,166-170,178,182
+package-lock.json
+  s_c335ac6f9def90::t_93af5a845ddc4a 3,9,18-19,476-480,749-766,793-907,938-947,987-1013,1086-1088,1090,1103-1112,1125-1131,1172-1191,1193-1195,1197-1200,1299-1305,1339-1345,1352-1361,1461-1477,1485-1487,1489,1696-1702,1736-1749,1846-1858,1902-1908,1916-1918,1920,1922-1923,1927-1959,2121-2216,2249-2265
+package.json
+  s_c335ac6f9def90::t_b43f6b25b30fdb 3-4,7-8,30-31,34-35,50-52
+src/Barre/Barre.tsx
+  s_c335ac6f9def90::t_9256e26749e5e4 1
+src/Piano/Key.tsx
+  s_c335ac6f9def90::t_cf11ee6c7e03ce 1-55
+src/Piano/PianoChord.test.tsx
+  s_c335ac6f9def90::t_579c383ae74e35 1-113
+src/Piano/PianoChord.tsx
+  s_c335ac6f9def90::t_24bffac78bfc0c 1-172
+src/Piano/constants.ts
+  s_c335ac6f9def90::t_f4ddbc711a5524 1-82
+src/Piano/index.ts
+  s_c335ac6f9def90::t_fa0f6f56bf33ae 1
+src/Piano/utils.test.ts
+  s_c335ac6f9def90::t_f2a66ccb887c34 1-126
+src/Piano/utils.ts
+  s_c335ac6f9def90::t_d889a293287162 1-116
+src/constants.ts
+  s_c335ac6f9def90::t_a7d8037c8334d0 1-2,17-23
+src/index.tsx
+  s_c335ac6f9def90::t_255cb29d1983c0 5,34,92-99
+src/types.d.ts
+  s_c335ac6f9def90::t_8efb5e029c9941 5-12
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "85c75d7d994e483f89053c04e0e8f6f37c1a8470",
+  "prompts": {},
+  "sessions": {
+    "s_c335ac6f9def90": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4af37395-4f20-434e-8fb2-6bdc6f02b38a",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Pavel Korchyk <web.development.pavel@gmail.com>"
+    }
+  }
+}
