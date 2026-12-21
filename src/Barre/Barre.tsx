@@ -1,3 +1,4 @@
+import { ThemeType } from "../types";
 import { positions } from "../constants";
 import { getStringPosition } from "../utils";
 import { fretYPosition, fretXPosition } from "./constants";

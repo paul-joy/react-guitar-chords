@@ -2,6 +2,7 @@ import { Neck } from "./Neck";
 import { Dot } from "./Dot";
 import { Barre } from "./Barre";
 import { ThemeType } from "./types";
+import { defaultTheme } from "./constants";
 
 type ChordType = {
   frets: number[];
@@ -30,11 +31,7 @@ const Chord = ({
   chord,
   instrument,
   lite = false,
-  theme = {
-    primaryColor: "#444",
-    textColor: "white",
-    fretPositionColor: "#555",
-  },
+  theme = defaultTheme,
 }: ChordProps) => {
   const onlyDots = (chord: ChordType) =>
     chord.frets
@@ -92,3 +89,11 @@ const Chord = ({
 };
 
 export default Chord;
+
+export { PianoChord } from "./Piano";
+export type {
+  PianoChordProps,
+  PianoChordType,
+  PianoRange,
+} from "./Piano/PianoChord";
+export type { ThemeType } from "./types";

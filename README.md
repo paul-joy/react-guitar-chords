@@ -1,6 +1,6 @@
 ## @paul-joy/react-guitar-chords
 
-A lightweight React component to render SVG guitar chord diagrams. Inspired by `@tombatossals/react-chords` and modernized for React 19 with ESM/CJS builds and TypeScript types.
+A lightweight React library to render SVG guitar, ukulele and piano chord diagrams. Inspired by `@tombatossals/react-chords` and modernized for React 19 with ESM/CJS builds and TypeScript types.
 
 ### Install
 
@@ -71,9 +71,59 @@ const theme = {
 <Chord chord={chord} instrument={instrument} theme={theme} />;
 ```
 
+### Piano chords
+
+`PianoChord` draws a piano keyboard and highlights the pressed keys. Notes are MIDI numbers (21–108, `60` = C4); order and duplicates don't matter.
+
+```tsx
+import { PianoChord } from "@paul-joy/react-guitar-chords";
+
+// C major: C3 E3 G3 C4
+<PianoChord chord={{ midi: [48, 52, 55, 60] }} />;
+
+// Cm7/Bb with your own note names (matched to `midi` by index)
+<PianoChord
+  chord={{ midi: [46, 60, 63, 67, 70], notes: ["Bb", "C", "Eb", "G", "Bb"] }}
+  title="Cm7/Bb"
+  theme={theme}
+/>;
+
+// Fixed range, no labels
+<PianoChord chord={{ midi: [60, 64, 67] }} range={{ from: 60, to: 83 }} lite />;
+```
+
+The SVG is `width="100%"`: its size comes from the container.
+
+By default the range starts at the C of the lowest note's octave and ends at the B of the highest note's octave, padded upwards to `minOctaves` (downwards near the top of the keyboard, C8). `minOctaves` is rounded down, at least 1. Inversions of one chord therefore keep the same width. With no valid notes the range is C4–B5.
+
+| Prop         | Type                                           | Default        | Description                                                                 |
+| ------------ | ---------------------------------------------- | -------------- | --------------------------------------------------------------------------- |
+| `chord`      | `{ midi: number[]; notes?: string[] } \| null` | —              | Pressed notes. `null`/`undefined` renders nothing.                          |
+| `theme`      | `ThemeType`                                    | same as `Chord` | Colors, see below.                                                         |
+| `lite`       | `boolean`                                      | `false`        | Hide note names and octave labels; pressed keys get a dot instead.          |
+| `range`      | `{ from: number; to: number }`                 | automatic      | Fixed MIDI range, inclusive, drawn exactly. Black-key edges widen to the next white key. Notes outside it are not shown (dev warning). |
+| `minOctaves` | `number`                                       | `2`            | Minimum width of the automatic range, in octaves.                          |
+| `title`      | `string`                                       | —              | Accessible name: adds `role="img"` and `<title>` to the SVG. Without it the SVG is `aria-hidden`. |
+
+Pressed keys show their name (`notes[i]`, or a sharp name such as `C#`). Each C gets a small octave label (`C3`, `C4`) under the keyboard.
+
+#### Piano theme fields
+
+`PianoChord` takes the same `theme` as `Chord`. Key outlines use `primaryColor`. These optional fields are used by the piano only:
+
+| Field                | Default             | Used for                    |
+| -------------------- | ------------------- | --------------------------- |
+| `whiteKeyColor`      | `"transparent"`     | Fill of white keys          |
+| `blackKeyColor`      | `primaryColor`      | Fill of black keys          |
+| `highlightColor`     | `fretPositionColor` | Fill of pressed keys        |
+| `highlightTextColor` | `textColor`         | Note name on a pressed key  |
+
+If `fretPositionColor` is close to `primaryColor`, pressed black keys differ from the others mainly by their label (or dot in `lite`). For a clearer highlight pass a distinct `highlightColor`, such as your accent color. In narrow containers (a few rem wide) prefer `lite`: the dots stay visible where note names get too small to read.
+
 ### API
 
 - **Default export**: `Chord`
+- **Named exports**: `PianoChord` (see [Piano chords](#piano-chords)); types `ThemeType`, `PianoChordProps`, `PianoChordType`, `PianoRange`
 
 - **Props**
   - **chord**: object describing the fingering
@@ -113,6 +163,11 @@ type ThemeType = {
   primaryColor: string;
   textColor: string;
   fretPositionColor: string;
+  // piano only, all optional
+  whiteKeyColor?: string;
+  blackKeyColor?: string;
+  highlightColor?: string;
+  highlightTextColor?: string;
 };
 ```
 
@@ -120,10 +175,11 @@ type ThemeType = {
 
 ```js
 // ESM
-import Chord from "@paul-joy/react-guitar-chords";
+import Chord, { PianoChord } from "@paul-joy/react-guitar-chords";
 
 // CommonJS
 const Chord = require("@paul-joy/react-guitar-chords").default;
+const { PianoChord } = require("@paul-joy/react-guitar-chords");
 ```
 
 ### License

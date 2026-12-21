@@ -1,10 +1,11 @@
 {
   "name": "@paul-joy/react-guitar-chords",
-  "version": "2.1.0",
-  "description": "A React component for rendering SVG guitar chords (based on @tombatossals/react-chords).",
+  "version": "2.2.0",
+  "description": "React components for rendering SVG guitar, ukulele and piano chord diagrams (based on @tombatossals/react-chords).",
   "scripts": {
     "build": "tsup",
-    "prepublishOnly": "npm run build"
+    "prepublishOnly": "npm run build",
+    "test": "vitest run"
   },
   "main": "dist/index.js",
   "module": "dist/index.mjs",
@@ -24,13 +25,14 @@
     "react-dom": ">=19"
   },
   "devDependencies": {
-    "react": "19.2.0",
-    "react-dom": "19.2.0",
     "@types/react": "19.2.2",
     "@types/react-dom": "19.2.2",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
     "tsup": "^8.3.6",
     "typescript": "^5.7.3",
-    "vite": "^6.1.0"
+    "vite": "^6.1.0",
+    "vitest": "^3.2.7"
   },
   "sideEffects": false,
   "publishConfig": {
@@ -45,7 +47,9 @@
     "guitar",
     "chords",
     "svg",
-    "music"
+    "music",
+    "piano",
+    "ukulele"
   ],
   "author": "paul-joy",
   "license": "MIT",
