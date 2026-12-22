@@ -104,7 +104,7 @@ Pass `keyWidth` (width of one white key, in CSS pixels) to draw every chord at t
 </div>
 ```
 
-If the scrolling wrapper is a flex item, give it `min-width: 0` so it can be narrower than the keyboard; if the SVG itself is a flex item, give it `flex-shrink: 0` so it keeps its size.
+If the scrolling wrapper is a flex item, give it `min-width: 0` so it can be narrower than the keyboard; if the SVG itself is a flex item, give it `flex-shrink: 0` so it keeps its size. A global rule such as `svg { max-width: 100% }` would shrink the width while the height stays fixed, so exclude the keyboard from it (e.g. `max-width: none`).
 
 By default the range starts at the C of the lowest note's octave and ends at the B of the highest note's octave, padded upwards to `minOctaves` (downwards near the top of the keyboard, C8). `minOctaves` is rounded down, at least 1. Inversions of one chord therefore keep the same width. With no valid notes the range is C4–B5.
 
@@ -116,7 +116,7 @@ By default the range starts at the C of the lowest note's octave and ends at the
 | `range`      | `{ from: number; to: number }`                 | automatic      | Fixed MIDI range, inclusive, drawn exactly. Black-key edges widen to the next white key. Notes outside it are not shown (dev warning). |
 | `minOctaves` | `number`                                       | `2`            | Minimum width of the automatic range, in octaves.                          |
 | `title`      | `string`                                       | —              | Accessible name: adds `role="img"` and `<title>` to the SVG. Without it the SVG is `aria-hidden`. |
-| `keyWidth`   | `number`                                       | —              | Fixed scale: white-key width in CSS px. Sets the SVG's `width`/`height` in px (viewBox size × `keyWidth / 10`). Ignored unless a finite number > 0; then the SVG is `width="100%"`. |
+| `keyWidth`   | `number`                                       | —              | Fixed scale: white-key width in CSS px. Sets the SVG's `width`/`height` in px (viewBox size × `keyWidth / 10`, rounded to 0.01 px). Ignored unless a finite number > 0; then the SVG is `width="100%"`. |
 
 Pressed keys show their name (`notes[i]`, or a sharp name such as `C#`). Each C gets a small octave label (`C3`, `C4`) under the keyboard.
 

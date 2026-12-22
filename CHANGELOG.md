@@ -10,7 +10,7 @@ The format is based on Keep a Changelog and this project adheres to Semantic Ver
 
 #### Added
 
-- `PianoChord` `keyWidth` prop: fixed scale, width of one white key in CSS pixels. The SVG gets explicit pixel `width` and `height` (viewBox size × `keyWidth / 10`), so every range is drawn with the same keyboard height and label size. Without it, or when it is not a finite number > 0, the SVG stays `width="100%"` as before
+- `PianoChord` `keyWidth` prop: fixed scale, width of one white key in CSS pixels. The SVG gets explicit pixel `width` and `height` (viewBox size × `keyWidth / 10`, rounded to 0.01 px), so every range is drawn with the same keyboard height and label size. Without it, or when it is not a finite number > 0, the SVG stays `width="100%"` as before
 
 ### [2.2.0] - 2026-12-21
 

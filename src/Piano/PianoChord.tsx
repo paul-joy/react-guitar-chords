@@ -122,13 +122,13 @@ export const PianoChord = ({
   const width = whiteKeys.length * WHITE_KEY_WIDTH + 2 * MARGIN;
   const height = WHITE_KEY_HEIGHT + 2 * MARGIN + (lite ? 0 : OCTAVE_LABEL_ROW);
 
-  // Fixed scale: pixel size = viewBox size × (keyWidth / WHITE_KEY_WIDTH).
+  // Fixed scale: pixel size = viewBox size × (keyWidth / WHITE_KEY_WIDTH),
+  // rounded to 0.01 px to keep float noise (136.07999999999998) out of the markup.
+  const toPx = (units: number, keyPx: number) =>
+    Math.round((units * keyPx * 100) / WHITE_KEY_WIDTH) / 100;
   const size =
     keyWidth !== undefined && Number.isFinite(keyWidth) && keyWidth > 0
-      ? {
-          width: (width * keyWidth) / WHITE_KEY_WIDTH,
-          height: (height * keyWidth) / WHITE_KEY_WIDTH,
-        }
+      ? { width: toPx(width, keyWidth), height: toPx(height, keyWidth) }
       : { width: "100%" };
 
   return (

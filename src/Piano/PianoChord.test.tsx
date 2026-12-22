@@ -154,6 +154,14 @@ describe("PianoChord", () => {
       expect(Number(b.width) - Number(a.width)).toBeCloseTo(7 * 24);
     });
 
+    it("rounds the pixel size to 0.01 px", () => {
+      const html = renderToStaticMarkup(
+        <PianoChord chord={{ midi: [60] }} range={oneOctave} keyWidth={24.3} />,
+      );
+      // 71 × 2.43 = 172.53, 56 × 2.43 = 136.08 (136.07999999999998 unrounded)
+      expect(svgAttrs(html)).toMatchObject({ width: "172.53", height: "136.08" });
+    });
+
     it("leaves out the octave label row in lite mode", () => {
       const html = renderToStaticMarkup(
         <PianoChord chord={{ midi: [60] }} range={oneOctave} keyWidth={20} lite />,
