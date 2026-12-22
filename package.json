@@ -1,6 +1,6 @@
 {
   "name": "@paul-joy/react-guitar-chords",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "description": "React components for rendering SVG guitar, ukulele and piano chord diagrams (based on @tombatossals/react-chords).",
   "scripts": {
     "build": "tsup",

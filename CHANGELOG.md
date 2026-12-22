@@ -6,6 +6,12 @@ The format is based on Keep a Changelog and this project adheres to Semantic Ver
 
 ### [Unreleased]
 
+### [2.3.0] - 2026-12-22
+
+#### Added
+
+- `PianoChord` `keyWidth` prop: fixed scale, width of one white key in CSS pixels. The SVG gets explicit pixel `width` and `height` (viewBox size × `keyWidth / 10`, rounded to 0.01 px), so every range is drawn with the same keyboard height and label size. Without it, or when it is not a finite number > 0, the SVG stays `width="100%"` as before
+
 ### [2.2.0] - 2026-12-21
 
 #### Added
@@ -44,7 +50,8 @@ The format is based on Keep a Changelog and this project adheres to Semantic Ver
 
 - Initial public release
 
-[Unreleased]: https://github.com/paul-joy/react-guitar-chords/compare/v2.2.0...HEAD
+[Unreleased]: https://github.com/paul-joy/react-guitar-chords/compare/v2.3.0...HEAD
+[2.3.0]: https://github.com/paul-joy/react-guitar-chords/releases/tag/v2.3.0
 [2.2.0]: https://github.com/paul-joy/react-guitar-chords/releases/tag/v2.2.0
 [2.1.0]: https://github.com/paul-joy/react-guitar-chords/releases/tag/v2.1.0
 [2.0.0]: https://github.com/paul-joy/react-guitar-chords/releases/tag/v2.0.0

@@ -46,6 +46,13 @@ export interface PianoChordProps {
   minOctaves?: number;
   /** Accessible name of the SVG, e.g. "Cm7/Bb". */
   title?: string;
+  /**
+   * Fixed scale: width of one white key, in CSS pixels. The SVG gets explicit
+   * `width` and `height`, so every range is drawn at the same key height and
+   * label size. Without it (or when it is not a finite number > 0) the SVG is
+   * `width="100%"` and its size comes from the container.
+   */
+  keyWidth?: number;
 }
 
 /** Label per note: `notes[i]` when given; the first one wins for duplicates. */
@@ -84,6 +91,7 @@ export const PianoChord = ({
   range,
   minOctaves,
   title,
+  keyWidth,
 }: PianoChordProps) => {
   if (!chord) return null;
 
@@ -114,9 +122,18 @@ export const PianoChord = ({
   const width = whiteKeys.length * WHITE_KEY_WIDTH + 2 * MARGIN;
   const height = WHITE_KEY_HEIGHT + 2 * MARGIN + (lite ? 0 : OCTAVE_LABEL_ROW);
 
+  // Fixed scale: pixel size = viewBox size × (keyWidth / WHITE_KEY_WIDTH),
+  // rounded to 0.01 px to keep float noise (136.07999999999998) out of the markup.
+  const toPx = (units: number, keyPx: number) =>
+    Math.round((units * keyPx * 100) / WHITE_KEY_WIDTH) / 100;
+  const size =
+    keyWidth !== undefined && Number.isFinite(keyWidth) && keyWidth > 0
+      ? { width: toPx(width, keyWidth), height: toPx(height, keyWidth) }
+      : { width: "100%" };
+
   return (
     <svg
-      width="100%"
+      {...size}
       xmlns="http://www.w3.org/2000/svg"
       preserveAspectRatio="xMinYMin meet"
       viewBox={`0 0 ${width} ${height}`}
