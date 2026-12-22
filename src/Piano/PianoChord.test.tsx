@@ -110,4 +110,63 @@ describe("PianoChord", () => {
     expect(html).toContain("<title>Cm7/Bb</title>");
     expect(html).not.toContain("aria-hidden");
   });
+
+  describe("keyWidth", () => {
+    const svgAttrs = (html: string) => {
+      const svg = html.match(/<svg[^>]*>/)![0];
+      const attr = (name: string) => svg.match(new RegExp(` ${name}="([^"]*)"`))?.[1];
+      return { width: attr("width"), height: attr("height"), viewBox: attr("viewBox") };
+    };
+    const oneOctave = { from: 60, to: 71 }; // C4..B4: 7 white keys, viewBox 71×56
+    const twoOctaves = { from: 60, to: 83 }; // C4..B5: 14 white keys, viewBox 141×56
+
+    it("is fluid by default", () => {
+      const { width, height } = svgAttrs(
+        renderToStaticMarkup(<PianoChord chord={{ midi: [60] }} />),
+      );
+      expect(width).toBe("100%");
+      expect(height).toBeUndefined();
+    });
+
+    it("sets the pixel size to the viewBox size × keyWidth / 10", () => {
+      const html = renderToStaticMarkup(
+        <PianoChord chord={{ midi: [60] }} range={oneOctave} keyWidth={20} />,
+      );
+      expect(svgAttrs(html)).toEqual({ width: "142", height: "112", viewBox: "0 0 71 56" });
+    });
+
+    it("keeps the height and scales the width with the white keys across ranges", () => {
+      const a = svgAttrs(
+        renderToStaticMarkup(
+          <PianoChord chord={{ midi: [60] }} range={oneOctave} keyWidth={24} />,
+        ),
+      );
+      const b = svgAttrs(
+        renderToStaticMarkup(
+          <PianoChord chord={{ midi: [60] }} range={twoOctaves} keyWidth={24} />,
+        ),
+      );
+      expect(a.height).toBe(b.height);
+      expect(Number(a.height)).toBeCloseTo(134.4);
+      expect(Number(a.width)).toBeCloseTo(71 * 2.4);
+      expect(Number(b.width)).toBeCloseTo(141 * 2.4);
+      // 7 more white keys → 7 × keyWidth wider
+      expect(Number(b.width) - Number(a.width)).toBeCloseTo(7 * 24);
+    });
+
+    it("leaves out the octave label row in lite mode", () => {
+      const html = renderToStaticMarkup(
+        <PianoChord chord={{ midi: [60] }} range={oneOctave} keyWidth={20} lite />,
+      );
+      expect(svgAttrs(html)).toEqual({ width: "142", height: "102", viewBox: "0 0 71 51" });
+    });
+
+    it.each([0, -5, NaN, Infinity, -Infinity])("ignores keyWidth=%s", (keyWidth) => {
+      const { width, height } = svgAttrs(
+        renderToStaticMarkup(<PianoChord chord={{ midi: [60] }} keyWidth={keyWidth} />),
+      );
+      expect(width).toBe("100%");
+      expect(height).toBeUndefined();
+    });
+  });
 });
